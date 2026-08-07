@@ -40,20 +40,39 @@ The project is organized for **reproducibility** and **clarity** — every exper
 | Testing | pytest |
 | Formatting & linting | black, ruff |
 
-> Dependencies will be pinned in `requirements.txt` as the project develops.
+> Dependencies are listed in `requirements.txt` and `pyproject.toml`.
 
 ## Project Structure
 
 ```
 ai-capstone/
-├── data/           # Raw and processed datasets (gitignored)
-├── models/         # Saved weights and checkpoints (gitignored)
-├── notebooks/      # Exploratory analysis and prototyping
-├── src/            # Core application and experiment code
-├── scripts/        # CLI entry points (train, evaluate, preprocess)
-├── tests/          # Automated tests
-└── docs/           # Reports, figures, and extended documentation
+├── .env.example        # Environment variable template (copy to .env)
+├── pyproject.toml      # Project metadata, tooling, and package config
+├── requirements.txt    # Pip-installable dependencies
+├── data/               # Raw and processed datasets (gitignored)
+├── docs/               # Reports, figures, and extended documentation
+├── models/             # Saved weights and checkpoints (gitignored)
+├── notebooks/          # Exploratory analysis and prototyping
+├── src/                # Core source code
+│   ├── __init__.py
+│   └── utils/          # Shared helpers (data, training, evaluation)
+│       └── __init__.py
+└── tests/              # Automated tests (mirrors src/ layout)
+    └── __init__.py
 ```
+
+| Path | Purpose |
+|------|---------|
+| `data/` | Local datasets — large files are gitignored; only `.gitkeep` is tracked |
+| `docs/` | Final write-ups, slides, and supplementary figures |
+| `models/` | Trained checkpoints and serialized weights — gitignored |
+| `notebooks/` | Jupyter notebooks for exploration and prototyping |
+| `src/` | Importable Python package for pipelines, models, and utilities |
+| `src/utils/` | Reusable helpers shared across modules |
+| `tests/` | pytest suite aligned with modules under `src/` |
+| `.env.example` | Documents required environment variables; copy to `.env` locally |
+| `pyproject.toml` | Package definition plus black, ruff, and pytest settings |
+| `requirements.txt` | Flat dependency list for `pip install -r requirements.txt` |
 
 Large artifacts (datasets, model weights, secrets) are excluded via `.gitignore` and should never be committed.
 
@@ -94,6 +113,8 @@ source .venv/bin/activate
 
 ```bash
 pip install -r requirements.txt
+# or editable install with dev tools:
+pip install -e ".[dev]"
 ```
 
 **4. Configure environment variables**

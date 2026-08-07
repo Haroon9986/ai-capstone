@@ -1,0 +1,19 @@
+# Core data stack
+numpy>=1.26
+pandas>=2.0
+
+# ML framework (uncomment when chosen)
+# torch>=2.0
+# tensorflow>=2.15
+
+# Notebooks
+jupyter>=1.0
+ipykernel>=6.0
+
+# Configuration
+python-dotenv>=1.0
+
+# Development
+pytest>=8.0
+black>=24.0
+ruff>=0.4

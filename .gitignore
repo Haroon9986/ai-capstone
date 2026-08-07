@@ -38,6 +38,7 @@ env/
 
 # ML / AI artifacts
 models/
+!models/.gitkeep
 checkpoints/
 *.pt
 *.pth
@@ -51,6 +52,7 @@ mlruns/
 tensorboard/
 lightning_logs/
 outputs/
+!outputs/.gitkeep
 runs/
 
 # Data (keep small sample datasets if needed)
