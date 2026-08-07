@@ -1,98 +1,140 @@
 # AI Capstone
 
-An AI capstone project exploring machine learning and intelligent systems.
+A hands-on machine learning capstone project for building, evaluating, and documenting intelligent systems end to end.
 
-## Overview
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![Python 3.10+](https://img.shields.io/badge/python-3.10+-blue.svg)](https://www.python.org/downloads/)
 
-This repository contains the source code, experiments, and documentation for an AI capstone project. It serves as a central workspace for building, training, evaluating, and deploying AI models.
+## Table of Contents
 
-## Features
+- [About](#about)
+- [Goals](#goals)
+- [Tech Stack](#tech-stack)
+- [Project Structure](#project-structure)
+- [Getting Started](#getting-started)
+- [Development](#development)
+- [Roadmap](#roadmap)
+- [License](#license)
+- [Author](#author)
 
-- End-to-end AI/ML pipeline
-- Experiment tracking and reproducibility
-- Model training and evaluation
-- Documentation and results
+## About
+
+This repository is the central workspace for an AI capstone project focused on practical machine learning: data preparation, model development, experiment tracking, and results documentation.
+
+The project is organized for **reproducibility** and **clarity** — every experiment should be runnable from a clean checkout with documented dependencies and configuration.
+
+## Goals
+
+- Build a complete ML pipeline from raw data to evaluated model
+- Track experiments with consistent logging and saved checkpoints
+- Maintain clean, tested, and well-documented source code
+- Produce a final report summarizing methods, results, and findings
+
+## Tech Stack
+
+| Area | Tools |
+|------|-------|
+| Language | Python 3.10+ |
+| ML / AI | PyTorch or TensorFlow |
+| Exploration | Jupyter Notebooks |
+| Testing | pytest |
+| Formatting & linting | black, ruff |
+
+> Dependencies will be pinned in `requirements.txt` as the project develops.
 
 ## Project Structure
 
 ```
 ai-capstone/
 ├── data/           # Raw and processed datasets (gitignored)
-├── models/         # Saved model weights and checkpoints (gitignored)
-├── notebooks/      # Jupyter notebooks for exploration
-├── src/            # Source code
-├── tests/          # Unit and integration tests
-├── docs/           # Additional documentation
-└── scripts/        # Utility and training scripts
+├── models/         # Saved weights and checkpoints (gitignored)
+├── notebooks/      # Exploratory analysis and prototyping
+├── src/            # Core application and experiment code
+├── scripts/        # CLI entry points (train, evaluate, preprocess)
+├── tests/          # Automated tests
+└── docs/           # Reports, figures, and extended documentation
 ```
+
+Large artifacts (datasets, model weights, secrets) are excluded via `.gitignore` and should never be committed.
 
 ## Getting Started
 
 ### Prerequisites
 
-- Python 3.10+
-- [Optional] CUDA-compatible GPU for training
-- Git
+- **Python 3.10 or later**
+- **Git**
+- **CUDA-compatible GPU** (optional, recommended for training)
 
-### Installation
+### Setup
 
-1. Clone the repository:
-
-   ```bash
-   git clone https://github.com/Haroon9986/ai-capstone.git
-   cd ai-capstone
-   ```
-
-2. Create and activate a virtual environment:
-
-   ```bash
-   python -m venv .venv
-
-   # Windows
-   .venv\Scripts\activate
-
-   # macOS / Linux
-   source .venv/bin/activate
-   ```
-
-3. Install dependencies:
-
-   ```bash
-   pip install -r requirements.txt
-   ```
-
-4. Copy the environment template and fill in your values:
-
-   ```bash
-   cp .env.example .env
-   ```
-
-## Usage
-
-Describe how to run the project here once the implementation is in place.
+**1. Clone the repository**
 
 ```bash
-# Example
-python -m src.main
+git clone https://github.com/Haroon9986/ai-capstone.git
+cd ai-capstone
 ```
+
+**2. Create a virtual environment**
+
+```bash
+python -m venv .venv
+```
+
+Activate it:
+
+```bash
+# Windows
+.venv\Scripts\activate
+
+# macOS / Linux
+source .venv/bin/activate
+```
+
+**3. Install dependencies**
+
+```bash
+pip install -r requirements.txt
+```
+
+**4. Configure environment variables**
+
+```bash
+cp .env.example .env
+```
+
+Edit `.env` with your local paths and API keys. Never commit this file.
 
 ## Development
 
+Run the test suite:
+
 ```bash
-# Run tests
 pytest
+```
 
-# Format code
+Format and lint code:
+
+```bash
 black src/ tests/
-
-# Lint
 ruff check src/ tests/
 ```
 
+For AI-assisted development, see [CLAUDE.md](CLAUDE.md) for project conventions and guidelines.
+
+## Roadmap
+
+This project is in early development. Planned milestones:
+
+- [ ] Define problem statement and dataset
+- [ ] Implement data preprocessing pipeline
+- [ ] Train and evaluate baseline model
+- [ ] Iterate on model architecture and hyperparameters
+- [ ] Document final results and write-up
+
 ## License
 
-This project is licensed under the MIT License. See [LICENSE](LICENSE) for details.
+This project is licensed under the [MIT License](LICENSE).
 
 ## Author
 
-Haroon — [GitHub](https://github.com/Haroon9986)
+**Haroon** — [GitHub](https://github.com/Haroon9986)
